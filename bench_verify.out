@@ -1,0 +1,17 @@
+schnorr_verify_us_median=68.17 sig_bytes=64 ns_per_byte=1065.2
+sha256_64B_call_us=0.701 sha256_compression_ns_pure=73.1 kappa_pure=933
+stateful_unbalanced_d1_ctr0: sig_bytes=548 sha256_calls=245 compressions=498 bytes_hashed=25504 python_verify_us_median=1942 native_est_us>=36.4 per_byte_ratio_vs_schnorr_native_est=16.04x per_sig_ratio_native_est=0.53x
+stateless: sig_bytes=5777 sha256_calls=1453 compressions=2953 bytes_hashed=153844 python_verify_us_median=11872 native_est_us>=215.8 per_byte_ratio_vs_schnorr_native_est=28.52x per_sig_ratio_native_est=3.17x
+stateless_sample_0: compressions=3013
+stateless_sample_1: compressions=3163
+stateless_sample_2: compressions=3313
+stateless_sample_3: compressions=3133
+stateless_sample_4: compressions=2983
+stateless_sample_5: compressions=3133
+stateless_sample_6: compressions=3103
+stateless_sample_7: compressions=3373
+stateless_sample_8: compressions=3253
+stateless_sample_9: compressions=3343
+stateless_sample_10: compressions=3103
+stateless_sample_11: compressions=3163
+stateless_worst_of_12_compressions=3373 native_est_us>=246.5 per_byte_ratio=24.97x

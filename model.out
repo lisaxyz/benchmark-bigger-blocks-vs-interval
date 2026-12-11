@@ -1,0 +1,41 @@
+== b. Bigger blocks (full blocks, 600s interval) ==
+        WU mix             pay/blk    TPS  MB/blk    GB/yr sync1yr@50Mbps_h sync1yr@10Mbps_h
+   4000000 all_stateful       3356   5.59    2.62      138              6.1             30.6
+   4000000 50_50              1051   1.75    3.57      188              8.3             41.7
+   4000000 all_stateless       623   1.04    3.74      197              8.7             43.7
+   8000000 all_stateful       6711  11.19    5.24      275             12.2             61.2
+   8000000 50_50              2102   3.50    7.14      375             16.7             83.3
+   8000000 all_stateless      1246   2.08    7.49      394             17.5             87.5
+  42000000 all_stateful      35235  58.72   27.52     1446             64.3            321.4
+  42000000 50_50             11035  18.39   37.46     1969             87.5            437.6
+  42000000 all_stateless      6542  10.90   39.31     2066             91.8            459.2
+today taproot payments/blk=6494 TPS=10.82
+weight to restore today count all_stateful: 7.7M WU
+weight to restore today count 50_50: 24.7M WU
+weight to restore today count all_stateless: 41.7M WU
+
+== c. Shorter intervals (4M WU) stale=1-exp(-tau/T) ==
+tau_calibrated_s=0.89 (78 stale / 52560 heights)
+T= 600s stale=0.148% stale/yr=78 headers_MB/yr=4.2 alpha*_gamma0.5=0.250
+T= 300s stale=0.297% stale/yr=312 headers_MB/yr=8.4 alpha*_gamma0.5=0.250
+T= 120s stale=0.740% stale/yr=1944 headers_MB/yr=21.0 alpha*_gamma0.5=0.250
+T=  60s stale=1.474% stale/yr=7748 headers_MB/yr=42.0 alpha*_gamma0.5=0.250
+data/yr all_stateful @60s: 1377 GB/yr (10x of 600s)
+data/yr 50_50 @60s: 1875 GB/yr (10x of 600s)
+data/yr all_stateless @60s: 1968 GB/yr (10x of 600s)
+
+== d. On-spend Poisson: P(attack t finishes before k-th block)=P(Poisson(t/T)<k) ==
+T= 600s t= 21s next=96.56% second=99.94%
+T= 600s t=292s next=61.47% second=91.38%
+T= 300s t= 21s next=93.24% second=99.77%
+T= 300s t=292s next=37.78% second=74.56%
+T= 120s t= 21s next=83.95% second=98.64%
+T= 120s t=292s next=8.77% second=30.13%
+T=  60s t= 21s next=70.47% second=95.13%
+T=  60s t=292s next=0.77% second=4.52%
+
+== real chain anchor (mempool.space, 300 blocks) ==
+heights 979405..979704 n=300
+weight median 3993753 util 99.84% size median 1664942 B tx/blk median 3377
+real bytes/WU median 0.417
+real chain growth at median size: 87.5 GB/yr
